@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>ShopEase — Categories</title>
+    <link rel="stylesheet" href="style/categories.css">
+  </head>
+  <body>
+    <header>
+      <div class="hi">
+        <a href="index.html" class="logo"
+          ><i class="fas fa-shopping-bag"></i> ShopEase</a
+        >
+        <nav>
+          <ul class="nl">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="categories.html" class="active">Category</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="hicons">
+          <div id="account-icon-btn"></div>
+          <button class="hbtn se-cart-btn" id="cart-btn" title="Cart">
+            <i class="fas fa-shopping-cart"></i
+            ><span class="se-cart-badge">0</span>
+          </button>
+          <button class="mbtn" id="mbtn"><i class="fas fa-bars"></i></button>
+        </div>
+      </div>
+    </header>
+    <div class="mnav" id="mnav">
+      <div class="ov-bg" id="mnav-bg"></div>
+      <div class="mnav-p">
+        <div class="mnav-hd">
+          <span class="logo" style="font-size: 1.15rem"
+            ><i class="fas fa-shopping-bag"></i> ShopEase</span
+          ><button class="px" id="mnav-x"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="mnav-ul">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="categories.html" class="active">Category</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rp-ov" id="cart-ov">
+      <div class="ov-bg" id="cart-bg"></div>
+      <div class="rp">
+        <div class="rph">
+          <h2>
+            <i class="fas fa-shopping-cart" style="color: var(--acc)"></i> Your
+            Cart
+          </h2>
+          <button class="px" onclick="closeRP('cart-ov')">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="rpb" id="cart-body"></div>
+        <div class="rpf" id="cart-foot"></div>
+      </div>
+    </div>
+    <div class="qv-ov" id="qv-ov">
+      <div class="qv-box">
+        <button class="qv-x" onclick="closeQV()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="qv-grid">
+          <div class="qv-imgs"><img id="qv-img" src="" alt="" /></div>
+          <div class="qv-inf" id="qv-inf"></div>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle ti"></i><span id="toast-msg"></span>
+    </div>
+    <section class="page-banner">
+      <div class="pb-in">
+        <div class="crumb">
+          <a href="index.html">Home</a><span>/</span><span>Categories</span>
+        </div>
+        <h1>Shop by Category</h1>
+        <p>
+          Browse our hand-curated collections — from style to sport, every
+          category has something special waiting for you.
+        </p>
+      </div>
+    </section>
+    <!-- SEARCH BAR -->
+    <div class="search-bar">
+      <div class="sb-in">
+        <div class="sb-search">
+          <input
+            type="text"
+            id="cat-search"
+            placeholder="Search across all categories…"
+          /><i class="fas fa-search"></i>
+        </div>
+        <select class="sb-sort" id="cat-sort">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="newest">New Arrivals</option>
+        </select>
+        <div class="sb-tags" id="sb-tags">
+          <span class="sb-tag on" data-tag="all">All</span>
+          <span class="sb-tag" data-tag="new">New Arrivals</span>
+          <span class="sb-tag" data-tag="sale">On Sale</span>
+          <span class="sb-tag" data-tag="hot">Bestsellers</span>
+          <span class="sb-tag" data-tag="eco">Eco-Friendly</span>
+          <span class="sb-tag" data-tag="premium">Premium</span>
+        </div>
+      </div>
+    </div>
+    <!-- MAIN CONTENT -->
+    <div class="cats-wrap">
+      <!-- Hero Feature Cards -->
+      <div class="cat-hero-grid">
+        <div
+          class="cat-hero-card"
+          onclick="location.href = 'shop.html?cat=fashion'"
+        >
+          <img
+            src="images/men-cozy-fleece-zip-up-hoodie-red.jpg"
+            alt="Fashion"
+          />
+          <div class="cat-overlay"></div>
+          <div class="cat-label">
+            <div class="cat-eye">Category Spotlight</div>
+            <h2>Fashion & Apparel</h2>
+            <p class="cat-desc">
+              From hoodies to dress shirts — curated style for every occasion
+            </p>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+              "
+            >
+              <div class="cat-meta">
+                <span class="cat-badge"
+                  ><i class="fas fa-box" style="font-size: 0.6rem"></i> 8
+                  Products</span
+                ><span class="cat-badge"
+                  ><i class="fas fa-tag" style="font-size: 0.6rem"></i> Up to
+                  40% Off</span
+                >
+              </div>
+              <button class="cat-cta">
+                <i class="fas fa-arrow-right"></i> Shop Fashion
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="cat-hero-card"
+          onclick="location.href = 'shop.html?cat=accessories'"
+        >
+          <img
+            src="images/coffeemaker-with-glass-carafe-black.jpg"
+            alt="Accessories"
+          />
+          <div class="cat-overlay"></div>
+          <div class="cat-label">
+            <div class="cat-eye">Category Spotlight</div>
+            <h2>Accessories & Home</h2>
+            <p class="cat-desc">
+              Coffee makers, flasks, wallets and more — the little things that
+              matter
+            </p>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+              "
+            >
+              <div class="cat-meta">
+                <span class="cat-badge"
+                  ><i class="fas fa-box" style="font-size: 0.6rem"></i> 6
+                  Products</span
+                ><span class="cat-badge"
+                  ><i class="fas fa-star" style="font-size: 0.6rem"></i>
+                  Bestsellers</span
+                >
+              </div>
+              <button class="cat-cta">
+                <i class="fas fa-arrow-right"></i> Shop Accessories
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Per-Category Sections -->
+      <div id="all-cats"></div>
+    </div>
+    <!-- FOOTER -->
+    <footer>
+      <div class="ft-in">
+        <div class="ft-brand">
+          <a href="index.html" class="logo"
+            ><i class="fas fa-shopping-bag"></i> ShopEase</a
+          >
+          <p>Your one-stop destination for premium products.</p>
+          <div class="ft-soc">
+            <div class="soc-btn"><i class="fab fa-instagram"></i></div>
+            <div class="soc-btn"><i class="fab fa-twitter"></i></div>
+            <div class="soc-btn"><i class="fab fa-facebook-f"></i></div>
+          </div>
+        </div>
+        <div class="ft-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="shop.html">New Arrivals</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-bot">
+        <span>© 2026 ShopEase. All rights reserved.</span
+        ><span
+          >Made with
+          <i
+            class="fas fa-heart"
+            style="color: var(--acc); font-size: 0.68rem"
+          ></i>
+          for great shopping</span
+        >
+      </div>
+    </footer>
+    <script src="Data/auth.js"></script>
+    <script src="script/se-core.js"></script>
+    <script src="script/categories.js"></script>
+  </body>
+</html>

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>ShopEase — My Account</title>
+    <link rel="stylesheet" href="style/acount.css">
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="header-inner">
+        <a href="index.html" class="logo"
+          ><i class="fas fa-shopping-bag"></i> ShopEase</a
+        >
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="categories.html">Category</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-icons">
+          <i class="fas fa-search" onclick="location.href = 'shop.html'"></i>
+          <div id="account-icon-btn"></div>
+          <a href="checkout.html" style="color: inherit">
+            <div class="cart-icon">
+              <i class="fas fa-shopping-cart"></i
+              ><span class="cart-count js-cart-count">0</span>
+            </div>
+          </a>
+          <button class="menu-btn" id="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+      <div class="mobile-nav-panel">
+        <div class="mobile-nav-header">
+          <span class="logo" style="font-size: 1.2rem"
+            ><i class="fas fa-shopping-bag"></i> ShopEase</span
+          >
+          <button class="mobile-nav-close" id="mobile-nav-close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <ul class="mobile-nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="account.html" class="active">My Account</a></li>
+          <li><a href="#">Category</a></li>
+          <li><a href="#">Contact</a></li>
+          <div class="sidebar-logout" onclick="doLogout()">
+            <i class="fas fa-sign-out-alt"></i> Sign Out
+          </div>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i><span id="toast-msg"></span>
+    </div>
+
+    <!-- NOT LOGGED IN -->
+    <div id="not-logged-screen" class="not-logged-screen" style="display: none">
+      <i class="fas fa-user-lock"></i>
+      <h2>Sign in to your account</h2>
+      <p>
+        Access your orders, wishlist, and personal settings by signing in or
+        creating a free account.
+      </p>
+      <button
+        onclick="openAuthModal('login')"
+        style="
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.8rem 1.8rem;
+          border-radius: 9px;
+          background: var(--clr-accent);
+          color: #fff;
+          font-weight: 700;
+          font-size: 0.9rem;
+          border: none;
+          cursor: pointer;
+          margin-right: 0.5rem;
+          transition: background var(--transition);
+        "
+        onmouseover="this.style.background = '#b04420'"
+        onmouseout="this.style.background = 'var(--clr-accent)'"
+      >
+        <i class="fas fa-sign-in-alt"></i> Sign In
+      </button>
+      <button
+        onclick="openAuthModal('register')"
+        style="
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.8rem 1.8rem;
+          border-radius: 9px;
+          border: 1.5px solid var(--clr-border);
+          background: transparent;
+          color: var(--clr-text);
+          font-weight: 600;
+          font-size: 0.9rem;
+          cursor: pointer;
+          transition: all var(--transition);
+        "
+        onmouseover="
+          this.style.borderColor = 'var(--clr-accent)';
+          this.style.color = 'var(--clr-accent)';
+        "
+        onmouseout="
+          this.style.borderColor = 'var(--clr-border)';
+          this.style.color = 'var(--clr-text)';
+        "
+      >
+        <i class="fas fa-user-plus"></i> Create Account
+      </button>
+    </div>
+
+    <!-- LOGGED IN CONTENT -->
+    <div id="logged-in-content" style="display: none">
+      <!-- PAGE BANNER -->
+      <section class="page-banner">
+        <div class="banner-inner">
+          <div class="banner-avatar" id="banner-avatar">?</div>
+          <div class="banner-info">
+            <div class="breadcrumb">
+              <a href="index.html">Home</a><span>/</span><span>My Account</span>
+            </div>
+            <h1 id="banner-name">Welcome back!</h1>
+            <p id="banner-email">user@example.com</p>
+            <div class="banner-meta" id="banner-meta"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOBILE TABS -->
+      <div class="mobile-account-tabs" id="mobile-account-tabs">
+        <div class="mob-tab active" onclick="showPanel('overview')">
+          <i class="fas fa-home"></i> Overview
+        </div>
+        <div class="mob-tab" onclick="showPanel('orders')">
+          <i class="fas fa-box"></i> Orders
+        </div>
+        <div class="mob-tab" onclick="showPanel('wishlist')">
+          <i class="fas fa-heart"></i> Wishlist
+        </div>
+        <div class="mob-tab" onclick="showPanel('profile')">
+          <i class="fas fa-user"></i> Profile
+        </div>
+        <div class="mob-tab" onclick="showPanel('addresses')">
+          <i class="fas fa-map-marker-alt"></i> Addresses
+        </div>
+        <div class="mob-tab" onclick="showPanel('settings')">
+          <i class="fas fa-cog"></i> Settings
+        </div>
+      </div>
+
+      <!-- LAYOUT -->
+      <div class="account-layout">
+        <!-- SIDEBAR -->
+        <aside class="account-sidebar">
+          <div class="sidebar-nav-item active" onclick="showPanel('overview')">
+            <i class="fas fa-home"></i> Overview
+          </div>
+          <div class="sidebar-nav-item" onclick="showPanel('orders')">
+            <i class="fas fa-box"></i> My Orders
+          </div>
+          <div class="sidebar-nav-item" onclick="showPanel('wishlist')">
+            <i class="fas fa-heart"></i> Wishlist
+          </div>
+          <div class="sidebar-nav-item" onclick="showPanel('profile')">
+            <i class="fas fa-user-edit"></i> Edit Profile
+          </div>
+          <div class="sidebar-nav-item" onclick="showPanel('addresses')">
+            <i class="fas fa-map-marker-alt"></i> Addresses
+          </div>
+          <div class="sidebar-nav-item" onclick="showPanel('settings')">
+            <i class="fas fa-cog"></i> Settings
+          </div>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-logout" onclick="doLogout()">
+            <i class="fas fa-sign-out-alt"></i> Sign Out
+          </div>
+        </aside>
+
+        <main class="account-main">
+          <!-- OVERVIEW -->
+          <div class="account-panel active" id="panel-overview">
+            <div class="panel-title">
+              <i class="fas fa-home"></i> Account Overview
+            </div>
+            <div class="stats-row" id="stats-row"></div>
+            <div class="info-card">
+              <div class="info-card-title">Recent Activity</div>
+              <div id="recent-activity"></div>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Quick Actions</div>
+              <div style="display: flex; gap: 0.7rem; flex-wrap: wrap">
+                <button class="btn-save" onclick="showPanel('orders')">
+                  <i class="fas fa-box"></i> View Orders
+                </button>
+                <button class="btn-save" onclick="showPanel('wishlist')">
+                  <i class="fas fa-heart"></i> My Wishlist
+                </button>
+                <button
+                  class="btn-outline"
+                  onclick="location.href = 'shop.html'"
+                >
+                  <i class="fas fa-shopping-bag"></i> Continue Shopping
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ORDERS -->
+          <div class="account-panel" id="panel-orders">
+            <div class="panel-title"><i class="fas fa-box"></i> My Orders</div>
+            <div id="orders-list"></div>
+          </div>
+
+          <!-- WISHLIST -->
+          <div class="account-panel" id="panel-wishlist">
+            <div class="panel-title">
+              <i class="fas fa-heart"></i> My Wishlist
+              <span
+                id="wishlist-panel-count"
+                style="
+                  font-size: 0.9rem;
+                  font-weight: 400;
+                  color: var(--clr-muted);
+                  margin-left: 0.5rem;
+                "
+              ></span>
+            </div>
+            <div class="wishlist-grid" id="wishlist-grid"></div>
+          </div>
+
+          <!-- PROFILE -->
+          <div class="account-panel" id="panel-profile">
+            <div class="panel-title">
+              <i class="fas fa-user-edit"></i> Edit Profile
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Personal Information</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>First Name</label
+                  ><input type="text" class="form-control" id="prof-first" />
+                </div>
+                <div class="form-group">
+                  <label>Last Name</label
+                  ><input type="text" class="form-control" id="prof-last" />
+                </div>
+                <div class="form-group">
+                  <label>Email Address</label
+                  ><input type="email" class="form-control" id="prof-email" />
+                </div>
+                <div class="form-group">
+                  <label>Phone Number</label
+                  ><input
+                    type="tel"
+                    class="form-control"
+                    id="prof-phone"
+                    placeholder="+234 800 000 0000"
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Date of Birth</label
+                  ><input type="date" class="form-control" id="prof-dob" />
+                </div>
+                <div class="form-group">
+                  <label>Gender</label>
+                  <select class="form-control" id="prof-gender">
+                    <option value="">Prefer not to say</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div
+                style="
+                  margin-top: 1.2rem;
+                  display: flex;
+                  gap: 0.7rem;
+                  flex-wrap: wrap;
+                "
+              >
+                <button class="btn-save" onclick="saveProfile()">
+                  <i class="fas fa-save"></i> Save Changes
+                </button>
+                <button class="btn-outline" onclick="loadProfileForm()">
+                  Reset
+                </button>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Change Password</div>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label>Current Password</label>
+                  <div class="pass-wrap">
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="pwd-current"
+                      placeholder="Enter current password"
+                    /><span
+                      class="pass-toggle"
+                      onclick="togglePwd('pwd-current', this)"
+                      ><i class="fas fa-eye"></i
+                    ></span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>New Password</label>
+                  <div class="pass-wrap">
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="pwd-new"
+                      placeholder="Min 6 characters"
+                    /><span
+                      class="pass-toggle"
+                      onclick="togglePwd('pwd-new', this)"
+                      ><i class="fas fa-eye"></i
+                    ></span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Confirm New Password</label>
+                  <div class="pass-wrap">
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="pwd-confirm"
+                      placeholder="Repeat new password"
+                    /><span
+                      class="pass-toggle"
+                      onclick="togglePwd('pwd-confirm', this)"
+                      ><i class="fas fa-eye"></i
+                    ></span>
+                  </div>
+                </div>
+              </div>
+              <div
+                id="pwd-err"
+                style="
+                  font-size: 0.8rem;
+                  color: #e03e3e;
+                  margin: 0.5rem 0;
+                  display: none;
+                "
+              ></div>
+              <div style="margin-top: 1rem">
+                <button class="btn-save" onclick="changePassword()">
+                  <i class="fas fa-lock"></i> Update Password
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ADDRESSES -->
+          <div class="account-panel" id="panel-addresses">
+            <div class="panel-title">
+              <i class="fas fa-map-marker-alt"></i> Saved Addresses
+            </div>
+            <div class="address-grid" id="address-grid"></div>
+          </div>
+
+          <!-- SETTINGS -->
+          <div class="account-panel" id="panel-settings">
+            <div class="panel-title">
+              <i class="fas fa-cog"></i> Account Settings
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Notifications</div>
+              <div class="settings-section" id="notif-settings"></div>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Privacy</div>
+              <div class="settings-section" id="privacy-settings"></div>
+            </div>
+            <div class="info-card" style="border-color: #ffc0c0">
+              <div class="info-card-title" style="color: #e03e3e">
+                Danger Zone
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  flex-wrap: wrap;
+                  gap: 1rem;
+                "
+              >
+                <div>
+                  <div style="font-size: 0.88rem; font-weight: 600">
+                    Delete Account
+                  </div>
+                  <div
+                    style="
+                      font-size: 0.76rem;
+                      color: var(--clr-muted);
+                      margin-top: 0.2rem;
+                    "
+                  >
+                    Permanently delete your account and all data.
+                  </div>
+                </div>
+                <button
+                  onclick="confirmDelete()"
+                  style="
+                    padding: 0.55rem 1.2rem;
+                    border-radius: 8px;
+                    border: 1.5px solid #e03e3e;
+                    background: transparent;
+                    color: #e03e3e;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all var(--transition);
+                  "
+                  onmouseover="
+                    this.style.background = '#e03e3e';
+                    this.style.color = '#fff';
+                  "
+                  onmouseout="
+                    this.style.background = 'transparent';
+                    this.style.color = '#e03e3e';
+                  "
+                >
+                  <i class="fas fa-trash" style="margin-right: 0.3rem"></i
+                  >Delete Account
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- <script src="Data/cart.js"></script> -->
+    <script src="Data/auth.js"></script>
+    <script type="module" src="script/account.js"></script>
+  </body>
+</html>

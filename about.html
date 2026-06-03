@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>ShopEase — About Us</title>
+    <link rel="stylesheet" href="style/about.css">
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="hi">
+        <a href="index.html" class="logo"
+          ><i class="fas fa-shopping-bag"></i> ShopEase</a
+        >
+        <nav>
+          <ul class="nl">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="categories.html">Category</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="hicons">
+          <button class="hbtn" id="acct-btn" title="Account">
+            <span class="se-acct-icon-wrap"><i class="fas fa-user"></i></span>
+          </button>
+          <a href="checkout.html"
+            ><button class="hbtn se-cart-btn" title="Cart">
+              <i class="fas fa-shopping-cart"></i
+              ><span class="se-cart-badge">0</span>
+            </button></a
+          >
+          <button class="mbtn" id="mbtn"><i class="fas fa-bars"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE NAV -->
+    <div class="mnav" id="mnav">
+      <div class="ov-bg" id="mnav-bg"></div>
+      <div class="mnav-p">
+        <div class="mnav-hd">
+          <span class="logo" style="font-size: 1.15rem"
+            ><i class="fas fa-shopping-bag"></i> ShopEase</span
+          ><button class="px" id="mnav-x"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="mnav-ul">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="categories.html">Category</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle ti"></i><span id="toast-msg"></span>
+    </div>
+
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+      <div class="pb-in">
+        <div class="crumb">
+          <a href="index.html">Home</a><span>/</span><span>About Us</span>
+        </div>
+        <h1>Our Story</h1>
+        <p>
+          Born out of a passion for quality and a belief that everyone deserves
+          premium products at honest prices.
+        </p>
+      </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="stats-grid">
+        <div class="stat-item" style="animation-delay: 0.05s">
+          <span class="stat-num" data-target="12000">0</span
+          ><span class="stat-lbl">Happy Customers</span>
+        </div>
+        <div class="stat-item" style="animation-delay: 0.1s">
+          <span class="stat-num" data-target="2400">0</span
+          ><span class="stat-lbl">Products Listed</span>
+        </div>
+        <div class="stat-item" style="animation-delay: 0.15s">
+          <span class="stat-num" data-target="98">0</span
+          ><span class="stat-lbl">% Satisfaction Rate</span>
+        </div>
+        <div class="stat-item" style="animation-delay: 0.2s">
+          <span class="stat-num" data-target="5">0</span
+          ><span class="stat-lbl">Years in Business</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORY -->
+    <section class="sec" style="background: var(--sur)">
+      <div class="sec-in">
+        <div class="story-grid">
+          <div class="story-img-wrap">
+            <img
+              src="images/men-cozy-fleece-zip-up-hoodie-red.jpg"
+              alt="Our Story"
+            />
+            <div class="story-badge">
+              <i class="fas fa-award"></i
+              ><span>Founded 2020 · Port Harcourt, Nigeria</span>
+            </div>
+          </div>
+          <div class="story-txt">
+            <div class="sec-eye">Who We Are</div>
+            <h2 class="sec-title">
+              We Believe Quality Should Be Accessible to Everyone
+            </h2>
+            <p>
+              ShopEase was founded in 2020 with a simple idea — that great
+              products shouldn't cost a fortune. What started as a small online
+              boutique in Port Harcourt has grown into one of Nigeria's most
+              trusted e-commerce destinations, serving thousands of happy
+              customers across the country.
+            </p>
+            <p>
+              We carefully curate every product in our catalogue, working
+              directly with manufacturers and suppliers who share our commitment
+              to quality, sustainability, and fair pricing. From fashion to
+              sports gear, home essentials to personal care — every item earns
+              its place on our shelves.
+            </p>
+            <p>
+              Our team of passionate product enthusiasts tests, reviews, and
+              stands behind every single item. Because when you shop with
+              ShopEase, you're not just buying a product — you're investing in
+              quality you can feel.
+            </p>
+            <div style="display: flex; gap: 0.8rem; flex-wrap: wrap">
+              <a href="shop.html" class="btn-primary"
+                ><i class="fas fa-shopping-bag"></i> Shop Our Collection</a
+              >
+              <a href="contact.html" class="btn-outline"
+                ><i class="fas fa-envelope"></i> Get in Touch</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION -->
+    <section class="sec">
+      <div class="sec-in">
+        <div style="text-align: center; margin-bottom: 2.5rem">
+          <div class="sec-eye" style="justify-content: center">
+            What Drives Us
+          </div>
+          <h2 class="sec-title">Our Mission & Vision</h2>
+          <p class="sec-sub">Three principles that guide everything we do</p>
+        </div>
+        <div class="mission-grid">
+          <div class="mission-card" style="animation-delay: 0.05s">
+            <div class="mc-icon" style="background: #fff4f0; color: var(--acc)">
+              <i class="fas fa-star"></i>
+            </div>
+            <h3>Uncompromising Quality</h3>
+            <p>
+              Every product in our catalogue goes through rigorous quality
+              checks before it reaches you. We partner only with suppliers who
+              meet our strict standards for materials, craftsmanship, and
+              durability.
+            </p>
+          </div>
+          <div class="mission-card" style="animation-delay: 0.1s">
+            <div
+              class="mc-icon"
+              style="background: #e8f5f0; color: var(--acc2)"
+            >
+              <i class="fas fa-leaf"></i>
+            </div>
+            <h3>Sustainable Choices</h3>
+            <p>
+              We're committed to reducing our environmental footprint. From
+              eco-friendly product lines to sustainable packaging, we're taking
+              concrete steps toward a greener future with every order shipped.
+            </p>
+          </div>
+          <div class="mission-card" style="animation-delay: 0.15s">
+            <div class="mc-icon" style="background: #fff8e8; color: #e8a020">
+              <i class="fas fa-heart"></i>
+            </div>
+            <h3>Customer First</h3>
+            <p>
+              Your satisfaction is our north star. From our 30-day return policy
+              to our 24/7 support team, every decision we make is guided by one
+              question: what's best for our customers?
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="sec values-sec">
+      <div class="sec-in">
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+          "
+        >
+          <div>
+            <div class="sec-eye">What We Stand For</div>
+            <h2 class="sec-title">Our Core Values</h2>
+            <p class="sec-sub" style="margin-bottom: 0">
+              The beliefs that shape our culture and drive our decisions every
+              day.
+            </p>
+          </div>
+          <div class="values-grid">
+            <div class="val-item">
+              <div class="val-icon"><i class="fas fa-shield-alt"></i></div>
+              <div>
+                <h4>Integrity</h4>
+                <p>
+                  Honest pricing, accurate descriptions, and transparent
+                  policies — always.
+                </p>
+              </div>
+            </div>
+            <div class="val-item">
+              <div class="val-icon"><i class="fas fa-bolt"></i></div>
+              <div>
+                <h4>Speed</h4>
+                <p>
+                  Fast processing, same-day dispatch, and reliable delivery
+                  timelines.
+                </p>
+              </div>
+            </div>
+            <div class="val-item">
+              <div class="val-icon"><i class="fas fa-users"></i></div>
+              <div>
+                <h4>Community</h4>
+                <p>
+                  We grow alongside our customers, listening and improving
+                  constantly.
+                </p>
+              </div>
+            </div>
+            <div class="val-item">
+              <div class="val-icon"><i class="fas fa-recycle"></i></div>
+              <div>
+                <h4>Sustainability</h4>
+                <p>
+                  Eco-conscious sourcing and packaging for a healthier planet.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="sec">
+      <div class="sec-in">
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3.5rem;
+            align-items: start;
+          "
+        >
+          <div>
+            <div class="sec-eye">Our Journey</div>
+            <h2 class="sec-title" style="margin-bottom: 1.8rem">
+              From Idea to Nigeria's Favourite Shop
+            </h2>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-year">2020</div>
+                <div class="tl-title">The Idea is Born</div>
+                <div class="tl-desc">
+                  ShopEase launches with 50 carefully selected products and a
+                  bold vision: make premium shopping accessible for every
+                  Nigerian.
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-year">2021</div>
+                <div class="tl-title">First 1,000 Customers</div>
+                <div class="tl-desc">
+                  Word of mouth drives explosive growth. We hit 1,000 happy
+                  customers and expand our catalogue to over 300 products.
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-year">2022</div>
+                <div class="tl-title">Nationwide Shipping</div>
+                <div class="tl-desc">
+                  We partner with logistics leaders to offer reliable shipping
+                  to all 36 states. Express delivery launches in Lagos, Abuja
+                  and Port Harcourt.
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-year">2023</div>
+                <div class="tl-title">Eco-Friendly Initiative</div>
+                <div class="tl-desc">
+                  We launch our Green Pledge — 30% of our catalogue is now
+                  eco-certified and all packaging switches to biodegradable
+                  materials.
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-year">2025</div>
+                <div class="tl-title">12,000+ Happy Customers</div>
+                <div class="tl-desc">
+                  Reaching 12,000 satisfied customers with a 98% satisfaction
+                  rate. Named one of Nigeria's top online stores by ShopRank
+                  Nigeria.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="position: sticky; top: calc(var(--hh)+1.5rem)">
+            <img
+              src="images/coffeemaker-with-glass-carafe-black.jpg"
+              alt="Our Journey"
+              style="
+                width: 100%;
+                border-radius: 18px;
+                box-shadow: var(--shm);
+                object-fit: cover;
+                height: 480px;
+              "
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="sec" style="background: var(--sur)">
+      <div class="sec-in">
+        <div style="text-align: center; margin-bottom: 2.5rem">
+          <div class="sec-eye" style="justify-content: center">The People</div>
+          <h2 class="sec-title">Meet Our Team</h2>
+          <p class="sec-sub">
+            A passionate group of product lovers, tech geeks, and customer
+            champions
+          </p>
+        </div>
+        <div class="team-grid">
+          <div class="team-card" style="animation-delay: 0.05s">
+            <div class="team-img">C</div>
+            <div class="team-info">
+              <div class="team-name">Chidi Okonkwo</div>
+              <div class="team-role">Founder & CEO</div>
+              <div class="team-bio">
+                Passionate about making quality accessible. 10+ years in retail
+                and e-commerce, building ShopEase from the ground up.
+              </div>
+              <div class="team-soc">
+                <div class="tsoc"><i class="fab fa-linkedin-in"></i></div>
+                <div class="tsoc"><i class="fab fa-twitter"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="team-card" style="animation-delay: 0.1s">
+            <div
+              class="team-img"
+              style="background: linear-gradient(135deg, #e8d5f0, #d0b8e8)"
+            >
+              A
+            </div>
+            <div class="team-info">
+              <div class="team-name">Adaeze Nwosu</div>
+              <div class="team-role">Head of Products</div>
+              <div class="team-bio">
+                Curates every item in our catalogue with an eye for quality,
+                value, and customer delight. Former fashion buyer.
+              </div>
+              <div class="team-soc">
+                <div class="tsoc"><i class="fab fa-linkedin-in"></i></div>
+                <div class="tsoc"><i class="fab fa-instagram"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="team-card" style="animation-delay: 0.15s">
+            <div
+              class="team-img"
+              style="background: linear-gradient(135deg, #d5e8f5, #b8d0e8)"
+            >
+              E
+            </div>
+            <div class="team-info">
+              <div class="team-name">Emeka Eze</div>
+              <div class="team-role">Head of Technology</div>
+              <div class="team-bio">
+                Builds the platform that powers ShopEase. Full-stack developer
+                with a love for seamless user experiences.
+              </div>
+              <div class="team-soc">
+                <div class="tsoc"><i class="fab fa-github"></i></div>
+                <div class="tsoc"><i class="fab fa-linkedin-in"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="team-card" style="animation-delay: 0.2s">
+            <div
+              class="team-img"
+              style="background: linear-gradient(135deg, #f5e8d5, #e8d0b8)"
+            >
+              T
+            </div>
+            <div class="team-info">
+              <div class="team-name">Tolu Adesanya</div>
+              <div class="team-role">Customer Experience</div>
+              <div class="team-bio">
+                Ensures every customer interaction is exceptional. Champion of
+                our 24/7 support and 30-day return policy.
+              </div>
+              <div class="team-soc">
+                <div class="tsoc"><i class="fab fa-linkedin-in"></i></div>
+                <div class="tsoc"><i class="fab fa-twitter"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA STRIP -->
+    <section class="cta-strip">
+      <div class="cta-in">
+        <h2>Ready to Experience ShopEase?</h2>
+        <p>
+          Join 12,000+ happy customers who trust us for quality products, fast
+          delivery, and honest prices.
+        </p>
+        <div class="cta-btns">
+          <a href="shop.html"
+            ><button class="btn-cta-w">
+              <i class="fas fa-shopping-bag"></i> Shop Now
+            </button></a
+          >
+          <a href="contact.html"
+            ><button class="btn-cta-o">
+              <i class="fas fa-envelope"></i> Contact Us
+            </button></a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="ft-in">
+        <div class="ft-brand">
+          <a href="index.html" class="logo"
+            ><i class="fas fa-shopping-bag"></i> ShopEase</a
+          >
+          <p>
+            Your one-stop destination for premium, curated products that elevate
+            everyday living.
+          </p>
+          <div class="ft-soc">
+            <div class="soc-btn"><i class="fab fa-instagram"></i></div>
+            <div class="soc-btn"><i class="fab fa-twitter"></i></div>
+            <div class="soc-btn"><i class="fab fa-facebook-f"></i></div>
+            <div class="soc-btn"><i class="fab fa-pinterest"></i></div>
+          </div>
+        </div>
+        <div class="ft-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="shop.html">New Arrivals</a></li>
+            <li><a href="shop.html">Sale</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-bot">
+        <span>© 2026 ShopEase. All rights reserved.</span
+        ><span
+          >Made with
+          <i
+            class="fas fa-heart"
+            style="color: var(--acc); font-size: 0.68rem"
+          ></i>
+          in Port Harcourt</span
+        >
+      </div>
+    </footer>
+
+    <script src="script/se-core.js"></script>
+    <script>
+      function toast(msg, type = "tok") {
+        const t = document.getElementById("toast");
+        document.getElementById("toast-msg").textContent = msg;
+        t.className = `toast ${type} show`;
+        const ic = {
+          tok: "fa-check-circle",
+          ter: "fa-exclamation-circle",
+          tinf: "fa-info-circle",
+        };
+        t.querySelector(".ti").className =
+          `fas ${ic[type] || "fa-check-circle"} ti`;
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      /* COUNTER ANIMATION */
+      function animateCounters() {
+        document.querySelectorAll(".stat-num[data-target]").forEach((el) => {
+          const target = parseInt(el.dataset.target);
+          let cur = 0;
+          const step = Math.ceil(target / 60);
+          const timer = setInterval(() => {
+            cur = Math.min(cur + step, target);
+            el.textContent =
+              cur.toLocaleString() +
+              (target === 98
+                ? ""
+                : target >= 1000
+                  ? "+"
+                  : target === 5
+                    ? " yrs"
+                    : "");
+            if (cur >= target) clearInterval(timer);
+          }, 25);
+        });
+      }
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              animateCounters();
+              obs.disconnect();
+            }
+          });
+        },
+        { threshold: 0.3 },
+      );
+      const statsEl = document.querySelector(".stats-bar");
+      if (statsEl) obs.observe(statsEl);
+
+      /* MOBILE NAV */
+      document.getElementById("mbtn").addEventListener("click", () => {
+        document.getElementById("mnav").classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+      document.getElementById("mnav-x").addEventListener("click", () => {
+        document.getElementById("mnav").classList.remove("open");
+        document.body.style.overflow = "";
+      });
+      document.getElementById("mnav-bg").addEventListener("click", () => {
+        document.getElementById("mnav").classList.remove("open");
+        document.body.style.overflow = "";
+      });
+      document
+        .getElementById("acct-btn")
+        .addEventListener(
+          "click",
+          () => (location.href = "index.html#account"),
+        );
+    </script>
+  </body>
+</html>

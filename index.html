@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>ShopEase — Premium Online Store</title>
+    <link rel="stylesheet" href="style/home.css">
+  </head>
+  <body>
+    <!-- ══════════════ HEADER ══════════════ -->
+    <header>
+      <div class="header-inner">
+        <a href="index.html" class="logo"
+          ><i class="fas fa-shopping-bag"></i> ShopEase</a
+        >
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="categories.html">Category</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-icons">
+          <div id="account-icon-btn"></div>
+          <a href="checkout.html" style="color: inherit">
+            <div class="cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count js-cart-count">0</span>
+            </div>
+          </a>
+          <button class="menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ══════════════ MOBILE NAV ══════════════ -->
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+      <div class="mobile-nav-panel">
+        <div class="mobile-nav-header">
+          <span class="logo" style="font-size: 1.2rem"
+            ><i class="fas fa-shopping-bag"></i> ShopEase</span
+          >
+          <button class="mobile-nav-close" id="mobile-nav-close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <ul class="mobile-nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="#">Category</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ══════════════ TOAST ══════════════ -->
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i
+      ><span id="toast-msg">Added to cart!</span>
+    </div>
+
+    <!-- ══════════════ QUICK VIEW MODAL ══════════════ -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal">
+        <button class="modal-close-btn" onclick="closeModal()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-inner">
+          <div class="modal-img"><img id="modal-img" src="" alt="" /></div>
+          <div class="modal-body">
+            <div>
+              <p
+                id="modal-cat"
+                style="
+                  font-size: 0.72rem;
+                  font-weight: 700;
+                  text-transform: uppercase;
+                  letter-spacing: 0.08em;
+                  color: var(--clr-accent);
+                  margin-bottom: 0.35rem;
+                "
+              ></p>
+              <h2
+                id="modal-name"
+                style="
+                  font-family: var(--font-head);
+                  font-size: 1.2rem;
+                  margin-bottom: 0.5rem;
+                  line-height: 1.3;
+                "
+              ></h2>
+              <p
+                id="modal-desc"
+                style="
+                  font-size: 0.85rem;
+                  color: var(--clr-muted);
+                  line-height: 1.65;
+                  margin-bottom: 0.9rem;
+                "
+              ></p>
+              <div
+                id="modal-price"
+                style="
+                  font-size: 1.25rem;
+                  font-weight: 700;
+                  color: var(--clr-accent);
+                  margin-bottom: 1rem;
+                "
+              ></div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 0.7rem;
+                  margin-bottom: 1.2rem;
+                "
+              >
+                <span style="font-size: 0.78rem; color: var(--clr-muted)"
+                  >Qty:</span
+                >
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                  <span class="qty-val" id="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(1)">+</button>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.6rem">
+              <button
+                onclick="addToCartFromModal()"
+                class="btn-cart"
+                style="flex: 1; padding: 0.65rem"
+              >
+                <i class="fas fa-shopping-cart"></i> Add to Cart
+              </button>
+              <button
+                onclick="closeModal()"
+                class="btn-quick"
+                style="
+                  width: auto;
+                  padding: 0.65rem 1rem;
+                  font-size: 0.8rem;
+                  font-weight: 600;
+                "
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ HERO ══════════════ -->
+    <section class="hero">
+      <div class="hero-blob"></div>
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-eyebrow">
+            <i class="fas fa-star"></i> New Season Collection
+          </div>
+          <h1>Premium Products<br />for Your <em>Lifestyle</em></h1>
+          <p>
+            Discover our curated collection of high-quality products that
+            elevate your everyday life — from fashion to home, sports to beauty.
+          </p>
+          <div class="hero-btns">
+            <a href="shop.html" class="btn-primary"
+              ><i class="fas fa-shopping-bag"></i> Shop Now</a
+            >
+            <a href="#categories" class="btn-outline-white"
+              >Browse Categories
+              <i class="fas fa-arrow-right" style="font-size: 0.75rem"></i
+            ></a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>2.4k+</strong><span>Products</span>
+            </div>
+            <div class="hero-stat">
+              <strong>12k+</strong><span>Happy Customers</span>
+            </div>
+            <div class="hero-stat">
+              <strong>98%</strong><span>Satisfaction</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-badge-float top">
+            <i class="fas fa-shield-alt" style="color: var(--clr-accent2)"></i>
+            <div>
+              <strong style="font-size: 0.82rem; display: block"
+                >Quality Assured</strong
+              ><span class="hb-label">100% Verified</span>
+            </div>
+          </div>
+          <div class="hero-img-wrap">
+            <img
+              src="images/men-cozy-fleece-zip-up-hoodie-red.jpg"
+              alt="Featured product"
+            />
+          </div>
+          <div class="hero-badge-float bottom">
+            <i class="fas fa-truck" style="color: var(--clr-accent)"></i>
+            <div>
+              <strong style="font-size: 0.82rem; display: block"
+                >Free Shipping</strong
+              ><span class="hb-label">Orders over $50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ TRUST BAR ══════════════ -->
+    <div class="trust-bar">
+      <div class="trust-bar-inner">
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fas fa-truck"></i></div>
+          <div>
+            <strong>Free Shipping</strong><span>On orders over $50</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fas fa-undo-alt"></i></div>
+          <div>
+            <strong>Easy Returns</strong><span>30-day return policy</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fas fa-lock"></i></div>
+          <div>
+            <strong>Secure Payment</strong><span>SSL encrypted checkout</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fas fa-headset"></i></div>
+          <div>
+            <strong>24/7 Support</strong><span>Dedicated customer care</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ MARQUEE ══════════════ -->
+    <div class="marquee-section">
+      <div class="marquee-track">
+        <span class="marquee-item"
+          ><i class="fas fa-circle"></i> New Season Sale</span
+        >
+        <span class="marquee-item"
+          ><i class="fas fa-circle"></i> Free Shipping Over $50</span
+        >
+        <span class="marquee-item"
+          ><i class="fas fa-circle"></i> Premium Quality Guaranteed</span
+        >
+        <span class="marquee-item"
+          ><i class="fas fa-circle"></i> 30-Day Easy Returns</span
+        >
+        <span class="marquee-item"
+          ><i class="fas fa-circle"></i> Exclusive Member Deals</span
+        >
+        <span class="marquee-item"
+          ><i class="fas fa-circle"></i> Eco-Friendly Products</span
+        >
+        <span class="marquee-item"
+          ><i class="fas fa-circle"></i> New Season Sale</span
+        >
+        <span class="marquee-item"
+          ><i class="fas fa-circle"></i> Free Shipping Over $50</span
+        >
+        <span class="marquee-item"
+          ><i class="fas fa-circle"></i> Premium Quality Guaranteed</span
+        >
+        <span class="marquee-item"
+          ><i class="fas fa-circle"></i> 30-Day Easy Returns</span
+        >
+        <span class="marquee-item"
+          ><i class="fas fa-circle"></i> Exclusive Member Deals</span
+        >
+        <span class="marquee-item"
+          ><i class="fas fa-circle"></i> Eco-Friendly Products</span
+        >
+      </div>
+    </div>
+
+    <!-- ══════════════ CATEGORIES ══════════════ -->
+    <section
+      class="section"
+      id="categories"
+      style="background: var(--clr-surface)"
+    >
+      <div class="section-inner">
+        <div class="section-hdr-row section-header">
+          <div>
+            <div class="section-eyebrow">Browse</div>
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-sub">
+              Explore our hand-picked collections across every lifestyle
+            </p>
+          </div>
+          <a href="shop.html" class="view-all"
+            >View All
+            <i class="fas fa-arrow-right" style="font-size: 0.72rem"></i
+          ></a>
+        </div>
+        <div class="categories-grid">
+          <div class="category-card" onclick="location.href = 'shop.html'">
+            <div class="cat-img">
+              <img
+                src="images/men-cozy-fleece-zip-up-hoodie-red.jpg"
+                alt="Fashion"
+                loading="lazy"
+              />
+            </div>
+            <div class="cat-info">
+              <div>
+                <h3>Fashion</h3>
+                <p class="cat-count">8 products</p>
+              </div>
+              <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </div>
+          <div class="category-card" onclick="location.href = 'shop.html'">
+            <div class="cat-img">
+              <img
+                src="images/coffeemaker-with-glass-carafe-black.jpg"
+                alt="Accessories"
+                loading="lazy"
+              />
+            </div>
+            <div class="cat-info">
+              <div>
+                <h3>Accessories</h3>
+                <p class="cat-count">6 products</p>
+              </div>
+              <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </div>
+          <div class="category-card" onclick="location.href = 'shop.html'">
+            <div class="cat-img">
+              <img
+                src="images/liquid-laundry-detergent-lavender.jpg"
+                alt="Soap"
+                loading="lazy"
+              />
+            </div>
+            <div class="cat-info">
+              <div>
+                <h3>Soap / Detergent</h3>
+                <p class="cat-count">4 products</p>
+              </div>
+              <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </div>
+          <div class="category-card" onclick="location.href = 'shop.html'">
+            <div class="cat-img">
+              <img
+                src="images/intermediate-composite-basketball.jpg"
+                alt="Sports"
+                loading="lazy"
+              />
+            </div>
+            <div class="cat-info">
+              <div>
+                <h3>Sports</h3>
+                <p class="cat-count">5 products</p>
+              </div>
+              <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ FEATURED PRODUCTS ══════════════ -->
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-hdr-row section-header">
+          <div>
+            <div class="section-eyebrow">Hand-Picked</div>
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-sub">
+              Our top picks this season — loved by thousands
+            </p>
+          </div>
+          <a href="shop.html" class="view-all"
+            >Shop All
+            <i class="fas fa-arrow-right" style="font-size: 0.72rem"></i
+          ></a>
+        </div>
+        <div class="product-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════ PROMO BANNERS ══════════════ -->
+    <section
+      class="section"
+      style="background: var(--clr-surface); padding-top: 0"
+    >
+      <div class="section-inner">
+        <div class="promo-grid">
+          <div class="promo-card">
+            <img
+              src="images/men-cozy-fleece-zip-up-hoodie-red.jpg"
+              alt="Fashion Sale"
+              loading="lazy"
+            />
+            <div class="promo-overlay"></div>
+            <div class="promo-content">
+              <span class="promo-tag">Up to 40% Off</span>
+              <h3>Fashion Essentials</h3>
+              <p>Limited time — grab your favourites before they're gone</p>
+              <a href="shop.html" class="promo-link"
+                >Shop Now
+                <i class="fas fa-arrow-right" style="font-size: 0.72rem"></i
+              ></a>
+            </div>
+          </div>
+          <div class="promo-card">
+            <img
+              src="images/intermediate-composite-basketball.jpg"
+              alt="Sports"
+              loading="lazy"
+            />
+            <div class="promo-overlay"></div>
+            <div class="promo-content">
+              <span class="promo-tag" style="background: var(--clr-accent2)"
+                >New Arrivals</span
+              >
+              <h3>Sports & Fitness</h3>
+              <p>Level up your game with our latest sports gear</p>
+              <a href="shop.html" class="promo-link"
+                >Explore
+                <i class="fas fa-arrow-right" style="font-size: 0.72rem"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ NEW ARRIVALS ══════════════ -->
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-hdr-row section-header">
+          <div>
+            <div class="section-eyebrow">Just In</div>
+            <h2 class="section-title">New Arrivals</h2>
+            <p class="section-sub">Fresh stock — be the first to get them</p>
+          </div>
+          <a href="shop.html" class="view-all"
+            >See All
+            <i class="fas fa-arrow-right" style="font-size: 0.72rem"></i
+          ></a>
+        </div>
+        <div class="product-grid" id="new-grid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════ TESTIMONIALS ══════════════ -->
+    <section class="section" style="background: var(--clr-surface)">
+      <div class="section-inner">
+        <div class="section-header" style="text-align: center">
+          <div class="section-eyebrow" style="justify-content: center">
+            Reviews
+          </div>
+          <h2 class="section-title">What Our Customers Say</h2>
+          <p class="section-sub">Real words from real shoppers</p>
+        </div>
+        <div class="testi-grid" id="testi-grid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════ NEWSLETTER ══════════════ -->
+    <section class="newsletter-section">
+      <div class="newsletter-inner">
+        <h2>Get Exclusive Deals in Your Inbox</h2>
+        <p>
+          Join 12,000+ subscribers and get early access to sales, new arrivals,
+          and member-only discounts.
+        </p>
+        <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+          <input
+            type="email"
+            placeholder="Enter your email address…"
+            required
+          />
+          <button type="submit" class="btn-subscribe">
+            <i class="fas fa-paper-plane" style="margin-right: 0.4rem"></i>
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ══════════════ FOOTER ══════════════ -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"
+            ><i class="fas fa-shopping-bag"></i> ShopEase</a
+          >
+          <p>
+            Your one-stop destination for premium, curated products that elevate
+            everyday living.
+          </p>
+          <div class="footer-socials">
+            <div class="social-btn"><i class="fab fa-instagram"></i></div>
+            <div class="social-btn"><i class="fab fa-twitter"></i></div>
+            <div class="social-btn"><i class="fab fa-facebook-f"></i></div>
+            <div class="social-btn"><i class="fab fa-pinterest"></i></div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="#">Fashion</a></li>
+            <li><a href="#">Accessories</a></li>
+            <li><a href="#">Sports</a></li>
+            <li><a href="#">New Arrivals</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Order Tracking</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ShopEase. All rights reserved.</span>
+        <span
+          >Made with
+          <i
+            class="fas fa-heart"
+            style="color: var(--clr-accent); font-size: 0.7rem"
+          ></i>
+          for great shopping</span
+        >
+      </div>
+    </footer>
+    <script src="Data/auth.js"></script>
+    <!-- <script type="module" src="cart.js"></script> -->
+    <script type="module" src="script/index.js"></script>
+  </body>
+</html>

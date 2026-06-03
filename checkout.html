@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>ShopEase — Checkout</title>
+    <link rel="stylesheet" href="style/checkout.css">
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="header-inner">
+        <a href="index.html" class="logo"
+          ><i class="fas fa-shopping-bag"></i> ShopEase</a
+        >
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="categories.html">Category</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-icons">
+          <i class="fas fa-user"></i>
+          <a href="checkout.html" style="color: inherit">
+            <div class="cart-icon">
+              <i class="fas fa-shopping-cart"></i
+              ><span class="cart-count js-cart-count">0</span>
+            </div>
+          </a>
+          <button class="menu-btn" id="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+      <div class="mobile-nav-panel">
+        <div class="mobile-nav-header">
+          <span class="logo" style="font-size: 1.2rem"
+            ><i class="fas fa-shopping-bag"></i> ShopEase</span
+          >
+          <button class="mobile-nav-close" id="mobile-nav-close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <ul class="mobile-nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="#">Category</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i><span id="toast-msg"></span>
+    </div>
+
+    <!-- SUCCESS OVERLAY -->
+    <div class="success-overlay" id="success-overlay">
+      <div class="success-card">
+        <div class="success-icon"><i class="fas fa-check"></i></div>
+        <h2>Order Confirmed!</h2>
+        <p>
+          Thank you for your purchase. Your order has been placed and is being
+          processed. You'll receive a confirmation email shortly.
+        </p>
+        <div class="order-ref" id="order-ref">Order #SE-000000</div>
+        <div class="success-btns">
+          <button
+            class="btn-success-primary"
+            onclick="location.href = 'shop.html'"
+          >
+            <i class="fas fa-shopping-bag" style="margin-right: 0.4rem"></i>
+            Continue Shopping
+          </button>
+          <button class="btn-success-secondary" onclick="closeSuccess()">
+            View Order Details
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO BANNER -->
+    <section class="page-banner">
+      <div class="page-banner-inner">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a><span>/</span>
+          <a href="shop.html">Shop</a><span>/</span>
+          <span>Checkout</span>
+        </div>
+        <h1>
+          <i
+            class="fas fa-lock"
+            style="font-size: 0.85em; margin-right: 0.4rem; opacity: 0.8"
+          ></i
+          >Secure Checkout
+        </h1>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <div class="checkout-steps">
+      <div class="steps-inner">
+        <div class="step done" id="step1">
+          <div class="step-num"><i class="fas fa-check"></i></div>
+          <span class="step-label">Cart</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="step active" id="step2">
+          <div class="step-num">2</div>
+          <span class="step-label">Details</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="step" id="step3">
+          <div class="step-num">3</div>
+          <span class="step-label">Payment</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="step" id="step4">
+          <div class="step-num">4</div>
+          <span class="step-label">Confirm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMPTY CART (shown if cart empty) -->
+    <div class="empty-cart-screen" id="empty-cart-screen" style="display: none">
+      <i class="fas fa-shopping-cart"></i>
+      <h2>Your cart is empty</h2>
+      <p>
+        Looks like you haven't added anything yet. Head back to the shop and
+        find something you love!
+      </p>
+      <a href="shop.html" class="btn-go-shop"
+        ><i class="fas fa-arrow-left"></i> Back to Shop</a
+      >
+    </div>
+
+    <!-- CHECKOUT LAYOUT -->
+    <div class="checkout-layout" id="checkout-content">
+      <!-- LEFT: FORM -->
+      <div class="checkout-left">
+        <!-- CONTACT INFO -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <i class="fas fa-user"></i> Contact Information
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>First Name <span class="req">*</span></label>
+              <input
+                type="text"
+                class="form-control"
+                id="first-name"
+                placeholder="John"
+              />
+              <span class="error-msg" id="err-first-name"
+                >Please enter your first name</span
+              >
+            </div>
+            <div class="form-group">
+              <label>Last Name <span class="req">*</span></label>
+              <input
+                type="text"
+                class="form-control"
+                id="last-name"
+                placeholder="Doe"
+              />
+              <span class="error-msg" id="err-last-name"
+                >Please enter your last name</span
+              >
+            </div>
+            <div class="form-group">
+              <label>Email Address <span class="req">*</span></label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                placeholder="john@example.com"
+              />
+              <span class="error-msg" id="err-email"
+                >Please enter a valid email</span
+              >
+            </div>
+            <div class="form-group">
+              <label>Phone Number <span class="req">*</span></label>
+              <input
+                type="tel"
+                class="form-control"
+                id="phone"
+                placeholder="+234 800 000 0000"
+              />
+              <span class="error-msg" id="err-phone"
+                >Please enter your phone number</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- SHIPPING INFO -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <i class="fas fa-truck"></i> Shipping Address
+          </div>
+          <div class="form-grid full">
+            <div class="form-group">
+              <label>Street Address <span class="req">*</span></label>
+              <input
+                type="text"
+                class="form-control"
+                id="address"
+                placeholder="12 Main Street, Apt 4B"
+              />
+              <span class="error-msg" id="err-address"
+                >Please enter your address</span
+              >
+            </div>
+          </div>
+          <div class="form-grid" style="margin-top: 0.9rem">
+            <div class="form-group">
+              <label>City <span class="req">*</span></label>
+              <input
+                type="text"
+                class="form-control"
+                id="city"
+                placeholder="Port Harcourt"
+              />
+              <span class="error-msg" id="err-city"
+                >Please enter your city</span
+              >
+            </div>
+            <div class="form-group">
+              <label>State <span class="req">*</span></label>
+              <select class="form-control" id="state">
+                <option value="">Select state…</option>
+                <option>Abia</option>
+                <option>Adamawa</option>
+                <option>Akwa Ibom</option>
+                <option>Anambra</option>
+                <option>Bauchi</option>
+                <option>Bayelsa</option>
+                <option>Benue</option>
+                <option>Borno</option>
+                <option>Cross River</option>
+                <option>Delta</option>
+                <option>Ebonyi</option>
+                <option>Edo</option>
+                <option>Ekiti</option>
+                <option>Enugu</option>
+                <option>FCT</option>
+                <option>Gombe</option>
+                <option>Imo</option>
+                <option>Jigawa</option>
+                <option>Kaduna</option>
+                <option>Kano</option>
+                <option>Katsina</option>
+                <option>Kebbi</option>
+                <option>Kogi</option>
+                <option>Kwara</option>
+                <option>Lagos</option>
+                <option>Nassarawa</option>
+                <option>Niger</option>
+                <option>Ogun</option>
+                <option>Ondo</option>
+                <option>Osun</option>
+                <option>Oyo</option>
+                <option>Plateau</option>
+                <option selected>Rivers</option>
+                <option>Sokoto</option>
+                <option>Taraba</option>
+                <option>Yobe</option>
+                <option>Zamfara</option>
+              </select>
+              <span class="error-msg" id="err-state"
+                >Please select your state</span
+              >
+            </div>
+            <div class="form-group">
+              <label>Country</label>
+              <select class="form-control" id="country">
+                <option value="NG" selected>Nigeria</option>
+                <option value="GH">Ghana</option>
+                <option value="KE">Kenya</option>
+                <option value="ZA">South Africa</option>
+                <option value="US">United States</option>
+                <option value="GB">United Kingdom</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ZIP / Postal Code</label>
+              <input
+                type="text"
+                class="form-control"
+                id="zip"
+                placeholder="500001"
+              />
+            </div>
+          </div>
+          <div style="margin-top: 0.9rem">
+            <label
+              style="
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                cursor: pointer;
+                font-size: 0.84rem;
+                font-weight: 500;
+              "
+            >
+              <input
+                type="checkbox"
+                id="save-address"
+                style="
+                  accent-color: var(--clr-accent);
+                  width: 15px;
+                  height: 15px;
+                "
+              />
+              Save this address for future orders
+            </label>
+          </div>
+        </div>
+
+        <!-- SHIPPING METHOD -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <i class="fas fa-box"></i> Shipping Method
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.7rem">
+            <label
+              class="pay-method"
+              id="ship-std"
+              style="cursor: pointer"
+              onclick="selectShipping('standard', this)"
+            >
+              <input type="radio" name="shipping" value="standard" checked />
+              <div
+                class="pay-method-icon"
+                style="background: var(--clr-tag); color: var(--clr-accent2)"
+              >
+                <i class="fas fa-truck"></i>
+              </div>
+              <div>
+                <div class="pay-method-label">Standard Delivery</div>
+                <div class="pay-method-sub">
+                  3–5 business days • Free over $50
+                </div>
+              </div>
+              <span class="pay-check" id="ship-std-check" style="opacity: 1"
+                ><i class="fas fa-check-circle"></i
+              ></span>
+              <span
+                style="
+                  margin-left: auto;
+                  font-size: 0.88rem;
+                  font-weight: 700;
+                  color: var(--clr-accent);
+                "
+                id="ship-std-price"
+                >Calculating…</span
+              >
+            </label>
+            <label
+              class="pay-method"
+              id="ship-exp"
+              style="cursor: pointer"
+              onclick="selectShipping('express', this)"
+            >
+              <input type="radio" name="shipping" value="express" />
+              <div
+                class="pay-method-icon"
+                style="background: var(--clr-tag); color: var(--clr-accent)"
+              >
+                <i class="fas fa-rocket"></i>
+              </div>
+              <div>
+                <div class="pay-method-label">Express Delivery</div>
+                <div class="pay-method-sub">
+                  1–2 business days • Always charged
+                </div>
+              </div>
+              <span class="pay-check" id="ship-exp-check"
+                ><i class="fas fa-check-circle"></i
+              ></span>
+              <span
+                style="
+                  margin-left: auto;
+                  font-size: 0.88rem;
+                  font-weight: 700;
+                  color: var(--clr-accent);
+                "
+                >$14.99</span
+              >
+            </label>
+          </div>
+        </div>
+
+        <!-- PAYMENT METHOD -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <i class="fas fa-credit-card"></i> Payment Method
+          </div>
+          <div class="pay-methods">
+            <div
+              class="pay-method active"
+              onclick="selectPayment('paystack', this)"
+            >
+              <input type="radio" name="payment" value="paystack" checked />
+              <div class="pay-method-icon"><i class="fas fa-bolt"></i></div>
+              <div>
+                <div class="pay-method-label">Paystack</div>
+                <div class="pay-method-sub">Card, Bank, USSD</div>
+              </div>
+              <span class="pay-check"><i class="fas fa-check-circle"></i></span>
+            </div>
+            <div class="pay-method" onclick="selectPayment('transfer', this)">
+              <input type="radio" name="payment" value="transfer" />
+              <div class="pay-method-icon">
+                <i class="fas fa-university"></i>
+              </div>
+              <div>
+                <div class="pay-method-label">Bank Transfer</div>
+                <div class="pay-method-sub">Manual transfer</div>
+              </div>
+              <span class="pay-check"><i class="fas fa-check-circle"></i></span>
+            </div>
+          </div>
+
+          <!-- PAYSTACK DETAILS -->
+          <div id="paystack-details" class="paystack-section">
+            <div class="paystack-logo">
+              <span
+                style="
+                  font-family: var(--font-head);
+                  font-size: 1.05rem;
+                  font-weight: 700;
+                  color: #00b16a;
+                "
+                >Paystack</span
+              >
+              <span class="paystack-badge">Secure</span>
+            </div>
+            <p class="paystack-note">
+              You'll be redirected to Paystack's secure payment gateway to
+              complete your order using Card, Bank Transfer, or USSD. Your card
+              details are never stored by us.
+            </p>
+            <div class="paystack-logos">
+              <span class="visa">VISA</span>
+              <span class="mc">MasterCard</span>
+              <span class="verve">Verve</span>
+              <span style="color: var(--clr-accent2)">Bank</span>
+              <span>USSD</span>
+              <span>QR</span>
+            </div>
+          </div>
+
+          <!-- BANK TRANSFER DETAILS -->
+          <div id="transfer-details" style="display: none">
+            <div class="bank-transfer-note">
+              <p
+                style="
+                  font-weight: 600;
+                  margin-bottom: 0.7rem;
+                  color: var(--clr-text);
+                "
+              >
+                Transfer to the account below and send proof of payment to
+                <strong>orders@shopease.com</strong>
+              </p>
+              <div class="bank-detail">
+                <span>Bank Name</span><strong>Guaranty Trust Bank (GTB)</strong>
+              </div>
+              <div class="bank-detail">
+                <span>Account Name</span><strong>ShopEase Limited</strong>
+              </div>
+              <div class="bank-detail">
+                <span>Account Number</span><strong>0123456789</strong>
+              </div>
+              <div class="bank-detail">
+                <span>Amount</span><strong id="transfer-amount">—</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ORDER NOTES -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <i class="fas fa-sticky-note"></i> Order Notes
+            <span
+              style="
+                font-size: 0.75rem;
+                font-weight: 400;
+                color: var(--clr-muted);
+              "
+              >(optional)</span
+            >
+          </div>
+          <textarea
+            class="form-control"
+            id="order-notes"
+            rows="3"
+            placeholder="Special delivery instructions, gift messages, etc."
+            style="resize: vertical"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- RIGHT: ORDER SUMMARY -->
+      <div class="checkout-right">
+        <div class="summary-card">
+          <div class="summary-head">
+            <h3>
+              <i
+                class="fas fa-receipt"
+                style="color: var(--clr-accent); margin-right: 0.4rem"
+              ></i>
+              Order Summary
+            </h3>
+            <span class="summary-toggle" onclick="toggleSummary()"
+              ><i class="fas fa-chevron-up" id="summary-chevron"></i>
+              <span id="summary-toggle-label">Hide</span></span
+            >
+          </div>
+          <div id="summary-items-wrap">
+            <div class="summary-items" id="summary-items"></div>
+            <div class="summary-coupon">
+              <div class="coupon-form">
+                <input
+                  type="text"
+                  class="coupon-input"
+                  id="coupon-input"
+                  placeholder="Coupon code (try SAVE10)"
+                />
+                <button class="btn-coupon" onclick="applyCoupon()">
+                  Apply
+                </button>
+              </div>
+              <div class="coupon-msg" id="coupon-msg"></div>
+            </div>
+            <div class="summary-totals" id="summary-totals"></div>
+          </div>
+        </div>
+
+        <button
+          class="btn-place-order"
+          id="place-order-btn"
+          onclick="placeOrder()"
+        >
+          <i class="fas fa-lock" style="font-size: 0.82rem"></i> Place Order
+        </button>
+        <div class="secure-note">
+          <i class="fas fa-shield-alt"></i> SSL encrypted — your data is safe
+        </div>
+
+        <div
+          style="
+            background: var(--clr-surface);
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius);
+            padding: 1rem 1.2rem;
+            box-shadow: var(--shadow-sm);
+          "
+        >
+          <div
+            style="
+              font-size: 0.78rem;
+              color: var(--clr-muted);
+              display: flex;
+              flex-direction: column;
+              gap: 0.5rem;
+            "
+          >
+            <div style="display: flex; align-items: center; gap: 0.5rem">
+              <i
+                class="fas fa-truck"
+                style="color: var(--clr-accent2); width: 14px"
+              ></i>
+              Free shipping on orders over $50
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem">
+              <i
+                class="fas fa-undo-alt"
+                style="color: var(--clr-accent2); width: 14px"
+              ></i>
+              30-day hassle-free returns
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem">
+              <i
+                class="fas fa-headset"
+                style="color: var(--clr-accent2); width: 14px"
+              ></i>
+              24/7 customer support
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paystack SDK -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <!-- <script src="Data/cart.js"></script> -->
+    <script type="module" src="script/checkout.js"></script>
+  </body>
+</html>

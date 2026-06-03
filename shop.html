@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>ShopEase — Shop</title>
+    <link rel="stylesheet" href="style/shop.css">
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="header-inner">
+        <a href="index.html" class="logo"
+          ><i class="fas fa-shopping-bag"></i> ShopEase</a
+        >
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html" class="active">Shop</a></li>
+            <li><a href="categories.html">Category</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-icons">
+          <i class="fas fa-search" id="search-header-icon" title="Search"></i>
+          <div class="wishlist-icon" id="wishlist-header-btn" title="Wishlist">
+            <i
+              class="fas fa-heart"
+              style="font-size: 1rem; color: var(--clr-muted)"
+            ></i>
+            <span class="wishlist-count" id="wishlist-count">0</span>
+          </div>
+          <div id="account-icon-btn"></div>
+          <div class="cart-icon" id="cart-icon-btn" title="Cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count js-cart-count">0</span>
+          </div>
+          <button class="menu-btn" id="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE NAV -->
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+      <div class="mobile-nav-panel">
+        <div class="mobile-nav-header">
+          <span class="logo" style="font-size: 1.2rem"
+            ><i class="fas fa-shopping-bag"></i> ShopEase</span
+          >
+          <button class="mobile-nav-close" id="mobile-nav-close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <ul class="mobile-nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html" class="active">Shop</a></li>
+          <li><a href="account.html">My Account</a></li>
+          <li><a href="account.html#wishlist">Wishlist</a></li>
+          <li><a href="#">Category</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CART PANEL -->
+    <div class="cart-panel-overlay" id="cart-panel-overlay">
+      <div class="cart-panel-backdrop" id="cart-panel-backdrop"></div>
+      <div class="cart-panel">
+        <div class="cart-panel-head">
+          <h2>
+            <i
+              class="fas fa-shopping-cart"
+              style="color: var(--clr-accent); margin-right: 0.4rem"
+            ></i>
+            Your Cart
+          </h2>
+          <button class="cart-panel-close" id="cart-panel-close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="cart-panel-body" id="cart-panel-body"></div>
+        <div class="cart-panel-foot" id="cart-panel-foot"></div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+      <i class="fas fa-check-circle"></i><span id="toast-msg"></span>
+    </div>
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal">
+        <button class="modal-close-btn" onclick="closeModal()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-inner">
+          <div class="modal-img"><img id="modal-img" src="" alt="" /></div>
+          <div class="modal-body">
+            <div>
+              <p
+                id="modal-cat"
+                style="
+                  font-size: 0.72rem;
+                  font-weight: 700;
+                  text-transform: uppercase;
+                  letter-spacing: 0.08em;
+                  color: var(--clr-accent);
+                  margin-bottom: 0.35rem;
+                "
+              ></p>
+              <h2
+                id="modal-name"
+                style="
+                  font-family: var(--font-head);
+                  font-size: 1.2rem;
+                  margin-bottom: 0.5rem;
+                  line-height: 1.3;
+                "
+              ></h2>
+              <p
+                id="modal-desc"
+                style="
+                  font-size: 0.85rem;
+                  color: var(--clr-muted);
+                  line-height: 1.65;
+                  margin-bottom: 0.9rem;
+                "
+              ></p>
+              <div
+                id="modal-price"
+                style="
+                  font-size: 1.25rem;
+                  font-weight: 700;
+                  color: var(--clr-accent);
+                  margin-bottom: 1rem;
+                "
+              ></div>
+              <div
+                id="modal-original"
+                style="
+                  font-size: 0.85rem;
+                  color: var(--clr-muted);
+                  text-decoration: line-through;
+                  margin-top: -0.7rem;
+                  margin-bottom: 0.7rem;
+                "
+              ></div>
+              <div
+                id="modal-rating"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 0.4rem;
+                  margin-bottom: 1rem;
+                "
+              ></div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 0.7rem;
+                  margin-bottom: 1.2rem;
+                "
+              >
+                <span style="font-size: 0.78rem; color: var(--clr-muted)"
+                  >Qty:</span
+                >
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                  <span class="qty-val" id="qty-val">1</span>
+                  <button class="qty-btn" onclick="changeQty(1)">+</button>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap">
+              <button
+                onclick="addToCartFromModal()"
+                class="btn-cart"
+                style="flex: 1; padding: 0.65rem; min-width: 130px"
+              >
+                <i class="fas fa-shopping-cart"></i> Add to Cart
+              </button>
+              <button
+                onclick="wishlistFromModal()"
+                id="modal-wish-btn"
+                class="btn-quick"
+                style="width: auto; padding: 0.65rem 0.9rem"
+                title="Add to Wishlist"
+              >
+                <i class="fas fa-heart"></i>
+              </button>
+              <button
+                onclick="closeModal()"
+                class="btn-quick"
+                style="
+                  width: auto;
+                  padding: 0.65rem 0.9rem;
+                  font-size: 0.8rem;
+                  font-weight: 600;
+                "
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE FILTER BAR -->
+    <div class="mobile-filter-bar" id="mobile-filter-bar">
+      <button class="filter-pill" id="open-drawer-btn">
+        <i class="fas fa-sliders-h"></i> Filters
+      </button>
+      <button class="filter-pill active" data-cat="all">All</button>
+      <button class="filter-pill" data-cat="fashion">Fashion</button>
+      <button class="filter-pill" data-cat="accessories">Accessories</button>
+      <button class="filter-pill" data-cat="soap">Soap</button>
+      <button class="filter-pill" data-cat="sports">Sports</button>
+      <button class="filter-pill" data-cat="electronics">Electronics</button>
+    </div>
+
+    <!-- FILTER DRAWER -->
+    <div class="filter-drawer" id="filter-drawer">
+      <div class="filter-drawer-backdrop" id="drawer-backdrop"></div>
+      <div class="filter-drawer-panel">
+        <div class="drawer-handle"></div>
+        <div class="drawer-header">
+          <h2>Filter Products</h2>
+          <button class="drawer-close" id="drawer-close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="drawer-body">
+          <div class="drawer-section">
+            <h4>Category</h4>
+            <div class="drawer-cats" id="drawer-cats">
+              <button class="filter-pill active" data-cat="all">All</button>
+              <button class="filter-pill" data-cat="fashion">Fashion</button>
+              <button class="filter-pill" data-cat="accessories">
+                Accessories
+              </button>
+              <button class="filter-pill" data-cat="soap">
+                Soap / Detergent
+              </button>
+              <button class="filter-pill" data-cat="sports">Sports</button>
+              <button class="filter-pill" data-cat="electronics">
+                Electronics
+              </button>
+            </div>
+          </div>
+          <div class="drawer-section">
+            <h4>Max Price: $<span id="drawer-price-val">200</span></h4>
+            <input
+              type="range"
+              id="drawer-price-range"
+              min="0"
+              max="500"
+              value="200"
+              step="5"
+            />
+          </div>
+          <div class="drawer-section">
+            <h4>Customer Rating</h4>
+            <div class="rating-list">
+              <label class="rating-item"
+                ><input type="checkbox" value="5" class="drawer-rating-cb" />
+                <span class="stars">★★★★★</span> <span>5 star</span></label
+              >
+              <label class="rating-item"
+                ><input type="checkbox" value="4" class="drawer-rating-cb" />
+                <span class="stars">★★★★</span
+                ><span style="color: var(--clr-border)">★</span>
+                <span>4 star+</span></label
+              >
+              <label class="rating-item"
+                ><input type="checkbox" value="3" class="drawer-rating-cb" />
+                <span class="stars">★★★</span
+                ><span style="color: var(--clr-border)">★★</span>
+                <span>3 star+</span></label
+              >
+            </div>
+          </div>
+          <div class="drawer-section">
+            <h4>Tags</h4>
+            <div class="tag-cloud" id="drawer-tags">
+              <span class="tag" data-tag="new">New Arrivals</span
+              ><span class="tag" data-tag="sale">On Sale</span>
+              <span class="tag" data-tag="hot">Bestseller</span
+              ><span class="tag" data-tag="eco">Eco-friendly</span>
+              <span class="tag" data-tag="premium">Premium</span
+              ><span class="tag" data-tag="casual">Casual</span>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-footer">
+          <button class="btn-reset" id="drawer-reset">Reset</button
+          ><button class="btn-apply" id="drawer-apply">Apply Filters</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="shop-hero">
+      <div class="shop-hero-inner">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a><span>/</span><span>Shop</span>
+        </div>
+        <h1>Our Products</h1>
+        <p>Explore our full collection — curated quality for every lifestyle</p>
+      </div>
+    </section>
+
+    <!-- LAYOUT -->
+    <div class="shop-layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="filter-card">
+          <h3>Categories <i class="fas fa-chevron-down"></i></h3>
+          <ul class="cat-list" id="cat-list">
+            <li>
+              <a href="#" class="active" data-cat="all"
+                >All Products <span class="count1">24</span></a
+              >
+            </li>
+            <li>
+              <a href="#" data-cat="fashion"
+                >Fashion <span class="count">8</span></a
+              >
+            </li>
+            <li>
+              <a href="#" data-cat="accessories"
+                >Accessories <span class="count">6</span></a
+              >
+            </li>
+            <li>
+              <a href="#" data-cat="soap"
+                >Soap / Detergent <span class="count">4</span></a
+              >
+            </li>
+            <li>
+              <a href="#" data-cat="sports"
+                >Sports <span class="count">5</span></a
+              >
+            </li>
+            <li>
+              <a href="#" data-cat="electronics"
+                >Electronics <span class="count">1</span></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="filter-card">
+          <h3>Price Range <i class="fas fa-chevron-down"></i></h3>
+          <div class="price-range-wrap">
+            <div class="price-labels">
+              <span>$0</span><span>$<span id="price-val">200</span></span>
+            </div>
+            <input
+              type="range"
+              id="price-range"
+              min="0"
+              max="500"
+              value="200"
+              step="5"
+            />
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.72rem;
+                color: var(--clr-muted);
+              "
+            >
+              <span>Min: $0</span><span>Max: $500</span>
+            </div>
+          </div>
+        </div>
+        <div class="filter-card">
+          <h3>Customer Rating <i class="fas fa-chevron-down"></i></h3>
+          <div class="rating-list">
+            <label class="rating-item"
+              ><input type="checkbox" value="5" class="rating-cb" />
+              <span class="stars">★★★★★</span> <span>5 star</span></label
+            >
+            <label class="rating-item"
+              ><input type="checkbox" value="4" class="rating-cb" />
+              <span class="stars">★★★★</span
+              ><span style="color: var(--clr-border)">★</span>
+              <span>4 star+</span></label
+            >
+            <label class="rating-item"
+              ><input type="checkbox" value="3" class="rating-cb" />
+              <span class="stars">★★★</span
+              ><span style="color: var(--clr-border)">★★</span>
+              <span>3 star+</span></label
+            >
+          </div>
+        </div>
+        <div class="filter-card">
+          <h3>Popular Tags <i class="fas fa-chevron-down"></i></h3>
+          <div class="tag-cloud" id="tag-cloud">
+            <span class="tag" data-tag="new">New Arrivals</span
+            ><span class="tag" data-tag="sale">On Sale</span>
+            <span class="tag" data-tag="hot">Bestseller</span
+            ><span class="tag" data-tag="eco">Eco-friendly</span>
+            <span class="tag" data-tag="premium">Premium</span
+            ><span class="tag" data-tag="casual">Casual</span>
+          </div>
+        </div>
+        <button class="btn-clear" id="clear-filters">
+          <i class="fas fa-times" style="margin-right: 0.35rem"></i>Clear All
+          Filters
+        </button>
+      </aside>
+      <main class="shop-main">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <strong id="result-count">24</strong> products
+          </div>
+          <div class="toolbar-right">
+            <div class="toolbar-search">
+              <input type="text" placeholder="Search…" id="search-input" /><i
+                class="fas fa-search"
+              ></i>
+            </div>
+            <select class="sort-select" id="sort-select">
+              <option value="default">Featured</option>
+              <option value="price-asc">Price ↑</option>
+              <option value="price-desc">Price ↓</option>
+              <option value="rating">Top Rated</option>
+              <option value="newest">Newest</option>
+              <option value="name-asc">A → Z</option>
+            </select>
+            <div class="view-btns">
+              <div class="view-btn active" id="grid-btn">
+                <i class="fas fa-th-large"></i>
+              </div>
+              <div class="view-btn" id="list-btn">
+                <i class="fas fa-list"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="active-filters"
+          id="active-filters"
+          style="display: none"
+        ></div>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="pagination" id="pagination"></div>
+      </main>
+    </div>
+
+    <!-- <script src="Data/cart.js"></script> -->
+    <script src="Data/auth.js"></script>
+    <script type="module" src="script/shopEase.js"></script>
+  </body>
+</html>
